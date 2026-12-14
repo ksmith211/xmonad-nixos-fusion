@@ -1,0 +1,15 @@
+# Script should be located at: /etc/systemd/system/matterircd.service
+# config at /etc/matterircd.toml
+
+[Unit]
+Description=Mattermost and Slack IRC daemon
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/matterircd --conf /etc/matterircd.toml
+Restart=always
+User=desktop
+Group=users
+
+[Install]
+WantedBy=multi-user.target

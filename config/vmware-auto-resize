@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# VMware publishes the window's dimensions as the preferred RandR mode.
+set -u
+mkdir -p "${XDG_RUNTIME_DIR:-$HOME/.cache}"
+exec 9>"${XDG_RUNTIME_DIR:-$HOME/.cache}/xmonad-vmware-autoresize.lock"
+flock -n 9 || exit 0
+while sleep 2; do
+  modes=$(xrandr --query 2>/dev/null) || continue
+  target=$(printf '%s\n' "$modes" | awk '
+    /^[^[:space:]]/ { output = $1; connected = ($2 == "connected"); next }
+    connected && /^[[:space:]]+[0-9]+x[0-9]+/ {
+      mode = $1
+      for (i = 2; i <= NF; i++) {
+        if (index($i, "+")) preferred[output] = mode
+        if (index($i, "*")) current[output] = mode
+      }
+    }
+    END {
+      for (o in preferred)
+        if (current[o] != "" && preferred[o] != current[o])
+          print o, preferred[o]
+    }')
+  while read -r output mode; do
+    [[ -z "$output" || -z "$mode" ]] || xrandr --output "$output" --mode "$mode" >/dev/null 2>&1
+  done <<< "$target"
+done

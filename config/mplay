@@ -1,0 +1,6 @@
+#!/bin/bash 
+#mplayer -fs $(youtube-dl -g "$1")
+# below is better more functional method
+set -e
+set -o pipefail
+mpv  "$1"

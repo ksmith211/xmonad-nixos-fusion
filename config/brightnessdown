@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+output=$(xrandr --query | awk '/ connected/{print $1; exit}')
+current=$(xrandr --verbose | awk '/Brightness:/{print $2; exit}')
+next=$(awk -v b="${current:-1}" 'BEGIN { b-=0.1; if (b<0.2) b=0.2; print b }')
+xrandr --output "$output" --brightness "$next"

@@ -1,0 +1,22 @@
+Config { font = "-misc-fixed-*-*-*-*-13-*-*-*-*-*-*-*"
+        , bgColor = "black"
+        , fgColor = "grey"
+        , allDesktops =      True    -- show on all desktops
+        , position = TopW L 100
+        , lowerOnStart =     False   -- send to bottom of window stack on start
+        , hideOnStart =      False   -- start with window unmapped (hidden)
+        , overrideRedirect = True    -- set the Override Redirect flag (Xlib)
+        , persistent =       True    -- enable/disable hiding (True = disabled)
+       , commands = [ Run Network "enp3s0" ["-L","0","-H","32","--normal","green","--high","red"] 10
+                    , Run Cpu ["-L","15","-H","50","--normal","green","--high","red"] 10
+                    , Run Memory [] 10
+                    , Run Swap [] 10
+                    , Run Date "%a %b %_d %Y %H:%M:%S" "date" 10
+                    , Run PipeReader "no brightness:$HOME/.sysinfo/brightness" "brightness" 
+                    , Run PipeReader "no volume:$HOME/.sysinfo/volume2" "myvolume"
+                    , Run Com "sh" ["-c", "cat \"$HOME/.sysinfo/bitcoin\" 2>/dev/null"] "bitcoin" 100
+                    ]
+       , sepChar = "%"
+       , alignSep = "}{"
+       , template = "%cpu% | %memory% | %swap% | %enp3s0% |  <fc=#FFFF00>%myvolume%</fc>  }{ %brightness% | <fc=#FFFF00>%bitcoin%</fc> | %date%"
+       }

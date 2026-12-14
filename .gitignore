@@ -1,0 +1,13 @@
+/image/
+/result
+/*.vmwarevm/
+*.vmdk
+.DS_Store
+/.ssh/
+/.mozilla/
+/.vim/
+/.vimrc
+*.vmem
+*.vmss
+credentials.conf
+settings.conf
